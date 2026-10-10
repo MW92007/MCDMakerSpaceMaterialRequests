@@ -16,6 +16,7 @@
                 <li><a href="about.html">About</a></li>
                 <li><a href="projects.html">Projects</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
             </ul>
         </nav>
     </header>
@@ -32,14 +33,30 @@
 
         <section>
 
-            <div class="input-request">
-                <div><input type="dropdown" placeholder="Enter material request..."></div>
-                <div><input type="number" placeholder="Enter quantity..."></div>
-                <div><input type="date" placeholder="Enter due date..."></div>
+            <form class="input-request" id="material-request-form">
+                <div><select required>
+                    <option value="">Select Term</option>
+                    <option value="Fall 26-27">Fall 26-27</option>
+                    <option value="Spring 27-28">Spring 27-28</option>
+                </select></div>
+                <div><input required type="text" placeholder="Enter course code..." name="course-code" maxLength="20"></div>
+                <div><select required name="material-type" id="material-type">
+                    <option value="">Select Material Type</option>
+                    <option value="PLA_Filament">PLA Filament</option>
+                    <option value="PETG_Filament">PETG Filament</option>
+                    <option value="Resin">Resin</option>
+                    <option value="Plywood_Sheet">Plywood Sheet</option>
+                    <option value="Acrylic_Sheet">Acrylic Sheet</option>
+                    <option value="Adhesive_Vinyl">Adhesive Vinyl</option>
+                    <option value="Fasteners">Fasteners</option>
+                    <option value="Wood_Glue">Wood Glue</option>
+                </select></div>
+                <div><input required disabled type="number" placeholder="Select material type..." name="quantity" id="quantity"></div>
+                <div><input required type="date" placeholder="Enter date..." name="date"></div>
                 <!-- This will need to be locked to the current date. -->
-                <div><input type="text" placeholder="Enter reason..."></div>
+                <div><input required type="text" placeholder="Enter reason..." name="purpose" maxLength="500"></div>
                 <div><input type="submit" value="Submit Request"></div>
-            </div>
+            </form>
 
         </section>
         
@@ -48,4 +65,6 @@
     <footer>
         <p>&copy; 2026 MakerSpace Lab. All rights reserved.</p>
     </footer>
+
+    <script src="js/material_submission.js"></script>
 </body>
