@@ -1,15 +1,17 @@
 from flask import Flask
+#fixing website connectivity error
+from flask_cors import CORS
 
-#import request routes
 from routes.requests import request_routes
 
-#creates flask app
 app = Flask(__name__)
 
-#connect routes to app
+CORS(app, resources={
+    r"/requests": {"origins": ["http://127.0.0.1:5501"]}
+    })
+
 app.register_blueprint(request_routes)
 
-#check if running file directly. if so start
 if __name__ == "__main__":
     app.run(debug=True)
     

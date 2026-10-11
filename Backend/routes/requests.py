@@ -1,4 +1,5 @@
 from flask import Blueprint, request, jsonify
+from datetime import datetime
 
 #allows flask to access Request class and add/get request functions
 from models.requests import Request
@@ -15,9 +16,15 @@ def create_request():
         #request_id is temporary for testing before database is established
         request_id=len(get_requests()) + 1,
         student_id=data["student_id"],
+        term=data["term"],
         purpose=data["purpose"],
         course_code=data["course_code"],
-        submitted_at=data["submitted_at"]
+        material_name=data["material_name"],
+        unit_of_measure=data["unit_of_measure"],
+        qty_requested=int(data["qty_requested"]),
+        date_needed=data["date_needed"],
+        #automatically records date and time for request
+        submitted_at=datetime.now().isoformat(timespec="seconds")
     )
 
     add_request(new_request)
@@ -26,7 +33,7 @@ def create_request():
 
 #allows program to pull requests
 @request_routes.route("/requests", methods=["GET"])
-def get_all_requests():
+def list_requests():
     requests = get_requests()
 
     return jsonify([
