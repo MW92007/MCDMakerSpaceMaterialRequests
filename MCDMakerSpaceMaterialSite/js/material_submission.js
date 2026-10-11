@@ -83,5 +83,37 @@ form.addEventListener('submit', function(event) {
 
     console.log('Form submitted with the following data:');
     console.log({ term, courseCode, material_name, unit_of_measure, qty_requested, date, purpose });
-});
 
+    //added to connect to backend using flask
+    fetch("http://127.0.0.1:5000/requests", {
+        method: "POST",
+        
+        headers: {
+            "Content-Type": "application/jason"
+        },
+        
+        body: JSON.stringify({
+            student_id: student_id,
+            term: term,
+            purpose: purpose,
+            course_code: courseCode,
+            material_name: material_name,
+            unit_of_measure: unit_of_measure,
+            qty_requested: qty_requested,
+            date_needed: date
+        })
+    })
+
+    //returns a response to show request was created
+    .then(response => response.json())
+
+    //stores the response under data for testing
+    .then(data => {
+        console.log("Request successfully saved:", data);
+    })
+
+    //logs any errors that occur if website and flask can't connect
+    .catch(error => {
+        console.error("Error submitting request:", error);
+    });
+});
