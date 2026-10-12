@@ -1,0 +1,72 @@
+# Database
+
+We're using PostgreSQL hosted on Supabase so we can all use the same database and no one else has to install Postgres.
+
+## Files
+
+'schema.sql' - makes all the tables and adds starter data
+
+I will run everything on Supabase and maintain it
+
+## Connecting via Flask
+
+I will send the connection string, don't put the string on Github because it contains the database password
+
+
+1. Make a '.env' file in the project folder:
+
+```
+    DATABASE_URL=the connection string I send
+```
+
+2. Add '.env' to the gitignore (I will do this no need to do this step)
+
+3. Install this:
+
+```
+    pip install "psycopg[binary]" python-dotenv
+```
+
+4. Connect like this:
+```python
+    
+import os
+import psycopg
+from dotenv import load_dotenv
+    
+load_dotenv()
+conn = psycopg.connect(os.environ["DATABASE_URL"])
+```
+
+Don't use the Supabase Python Library pls it won't work with how I set it up
+
+## Important
+
+Free supabase projects pause their services if nobody touches them for a week, but that probably won't be and issue
+
+## Local copy
+
+If you wanna mess around with the database locally you need to install PostgreSQL on your laptop
+
+
+## For Dehlia
+
+This is a quick rundown of how everything in the database fits together, lmk if you have any questions or need anything changed
+
+- **Signing up:** new users go into `app_user` (with the hashed password), then their student ID goes in `student`
+
+- **Staff vs students:** anyone with a row in `staff` is a technician, everyone else is a student
+
+- **Requests:** each request is a row in `request` and the material they want goes in `request_item`
+
+- **Term:** the database needs a `term_id` for each request right now. You can get the current one with `select term_id from term where current_date between start_date and end_date;` (I'm working on making this automatic)
+
+- **Statuses:** `Pending`, `Approved`, `Denied`, `Collected`, `Cancelled`. New requests auto start as Pending
+
+- **Approving:** an approval fills in four columns on the item: `status` (`'Approved'`), `qty_approved` (how many they're getting), `decided_by` (which technician) and `decided_at` (when)
+
+- **Denying:** the database needs a reason picked from `decision_reason` so the student knows why
+
+- **IDs:** the database makes them automatically
+
+- **Dropdowns:** the materials list is in `material` and denial reasons are in `decision_reason`
