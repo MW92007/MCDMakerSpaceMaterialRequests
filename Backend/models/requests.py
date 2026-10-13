@@ -14,24 +14,24 @@ class Request:
         submitted_at,
         request_id=None,
     ):
-    #this will be auto assigned by database when connected
-    self.request_id = request_id
+        #this will be auto assigned by database when connected
+        self.request_id = request_id
 
-    #student id will all be the same for testing before login is finished
-    self.student_id = student_id
+        #student id will all be the same for testing before login is finished
+        self.student_id = student_id
 
-    #all material request info
-    self.term = term
-    self.purpose = purpose
-    self.course_code = course_code
-    self.material_name = material_name
-    self.unit_of_measure = unit_of_measure
-    self.qty_requested = qty_requested
-    self.date_needed = date_needed
+        #all material request info
+        self.term = term
+        self.purpose = purpose
+        self.course_code = course_code
+        self.material_name = material_name
+        self.unit_of_measure = unit_of_measure
+        self.qty_requested = qty_requested
+        self.date_needed = date_needed
 
-    #tracking information
-    self.submitted_at = submitted_at
-    self.overall_status = "Submitted"
+        #tracking information
+        self.submitted_at = submitted_at
+        self.overall_status = "Submitted"
 
     #allows admin to change status of requests in the future 
     def update_status(self, new_status):
