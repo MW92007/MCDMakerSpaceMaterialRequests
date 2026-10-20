@@ -1,12 +1,116 @@
-#this is a fill in data storage until databse is connected
+from database import connect_db
 
-#list for temporary storage
-requests = []
+#save requests adn their items
+def add_request(request_data):
+    with connect_db() as conn:
+        with conn.cursor() as cursor:
 
-#function to add new requests to storage
-def add_request(request):
-    requests.append(request)
+            #find current term
+            cursor.execute("""
+                select term_id
+                from term
+                where term_name = %s;
+            """, (request_data["term"],))
+            term = cursor.fetchone()
 
-#function to return all stored requests
+            if term is None:
+                raise ValueError("Selected term not found")
+
+            term_id = term[0]
+
+            #find material
+            cursor.execute("""
+                select material_id
+                from material
+                where material_name = %s and is_active = true;
+            """, (request_data["material_name"],))
+            material = cursor.fetchone()
+
+            if material is None:
+                raise ValueError("Material not found or inactive")
+
+            material_id = material [0]
+
+            #create request
+            cursor.execute("""
+                insert into request
+                    (student_id, term_id, purpose, course_code, date_needed)
+                values (%s, %s, %s, %s, %s)
+                returning request_id, submitted_at;
+            """, (
+                request_data["student_id"],
+                term_id,
+                request_data["purpose"],
+                request_data.get("course_code"),
+                request_data.get("date_needed") or None
+            ))
+
+            request_id, submitted_at = cursor.fetchone()
+
+            # add the material to  request
+            cursor.execute("""
+                insert into request_item
+                    (request_id, material_id, qty_requested)
+                values (%s, %s, %s)
+                returning request_item_id, status;
+            """, (
+                request_id,
+                material_id,
+                request_data["qty_requested"]
+            ))
+
+            item_id, status = cursor.fetchone()
+
+        # this commits on completion
+        return {
+            "request_id": request_id,
+            "request_item_id": item_id,
+            "student_id": request_data["student_id"],
+            "term_id": term_id,
+            "purpose": request_data["purpose"],
+            "course_code": request_data.get("course_code"),
+            "material_name": request_data["material_name"],
+            "qty_requested": request_data["qty_requested"],
+            "date_needed": request_data.get("date_needed") or None,
+            "submitted_at": submitted_at.isoformat(),
+            "overall_status": status
+        }
+
+
+#retrieve requests from database
 def get_requests():
-    return requests
+    with connect_db() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute("""
+                select
+                    r.request_id,
+                    r.student_id,
+                    r.term_id,
+                    r.purpose,
+                    r.course_code,
+                    r.date_needed,
+                    r.submitted_at,
+                    m.material_name,
+                    m.unit_of_measure,
+                    ri.qty_requested,
+                    ri.status
+                from request as r
+                join request_item as ri
+                    on r.request_id = ri.request_id
+                join material as m
+                    on ri.material_id = m.material_id
+                order by r.submitted_at desc;
+            """)
+
+            rows = cursor.fetchall()
+
+            columns = [column.name for column in cursor.description]
+
+            return [
+                {
+                    **dict(zip(columns, row)),
+                    "submitted_at": row[6].isoformat()
+                }
+                for row in rows
+            ]
+

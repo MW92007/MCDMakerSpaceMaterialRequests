@@ -1,18 +1,18 @@
 #creates a Request object and defines the different info stored within a request
 class Request:
     def __init__(
-            self,
-            #temporary for testing-remove once database is added
-            student_id,
-            term,
-            purpose,
-            course_code,
-            material_name,
-            unit_of_measure,
-            qty_requested,
-            date_needed,
-            submitted_at,
-            request_id=None,
+        self,
+        #temporary for testing-remove once database is added
+        student_id,
+        term,
+        purpose,
+        course_code,
+        material_name,
+        unit_of_measure,
+        qty_requested,
+        date_needed,
+        submitted_at,
+        request_id=None,
     ):
         #this will be auto assigned by database when connected
         self.request_id = request_id

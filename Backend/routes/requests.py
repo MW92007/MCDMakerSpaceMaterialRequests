@@ -1,42 +1,34 @@
 from flask import Blueprint, request, jsonify
-from datetime import datetime
-
-#allows flask to access Request class and add/get request functions
-from models.requests import Request
 from data.requests import add_request, get_requests
 
 request_routes = Blueprint("request_routes", __name__)
 
-#allows program to gather process and store requests from website
+#create material request to db
 @request_routes.route("/requests", methods=["POST"])
 def create_request():
     data = request.get_json()
 
-    new_request = Request(
-        #request_id is temporary for testing before database is established
-        request_id=len(get_requests()) + 1,
-        student_id=data["student_id"],
-        term=data["term"],
-        purpose=data["purpose"],
-        course_code=data["course_code"],
-        material_name=data["material_name"],
-        unit_of_measure=data["unit_of_measure"],
-        qty_requested=int(data["qty_requested"]),
-        date_needed=data["date_needed"],
-        #automatically records date and time for request
-        submitted_at=datetime.now().isoformat(timespec="seconds")
-    )
+    try:
+        saved_request = add_request(data)
+        return jsonify(saved_request), 201
 
-    add_request(new_request)
-    #turns puthon info to json format for database
-    return jsonify(new_request.send_to_dict()), 201
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
+
+    except Exception:
+        #log exception
+        import traceback
+        traceback.print_exc()
+        return jsonify({"error": "could not save the request"}), 500
 
 #allows program to pull requests
 @request_routes.route("/requests", methods=["GET"])
 def list_requests():
-    requests = get_requests()
+    try:
+        requests = get_requests()
+        return jsonify(requests), 200
 
-    return jsonify([
-        request.send_to_dict()
-        for request in requests
-    ])
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        return jsonify({"error": "could not retrieve requests"}), 500
