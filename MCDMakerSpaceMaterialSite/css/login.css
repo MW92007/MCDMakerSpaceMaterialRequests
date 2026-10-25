@@ -1,0 +1,24 @@
+.login-container {
+    width: 90%;
+    max-width: 740px;
+    margin: 0 auto; 
+}
+
+.login-container h1 {
+    text-align: center;
+    padding-top: 10rem;
+    padding-bottom: 5rem;
+}
+
+.login-container label {
+    font-weight: bold;
+}
+
+.login-container input,
+.login-container button {
+    padding: 0.5rem 15rem;
+    width: 100%;
+
+    text-align: left;
+    padding-left: 1rem;
+}

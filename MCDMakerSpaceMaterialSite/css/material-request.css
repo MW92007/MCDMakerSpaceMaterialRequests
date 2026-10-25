@@ -1,0 +1,47 @@
+.input-request {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5rem 0;
+}
+
+.input-request div {
+    margin: 0.5rem;
+}
+
+.input-request input {
+    padding: 2rem;
+    border-radius: 0.5rem;
+
+    text-align: center;
+    background-color: var(--input-background);
+    border: 1px solid var(--text-border);
+}
+
+.input-request select {
+    padding: 2rem;
+    border-radius: 0.5rem;
+
+    text-align: center;
+    background-color: var(--input-background);
+    border: 1px solid var(--text-border);
+}
+
+.input-request input[type="submit"] {
+    cursor: pointer;
+}
+
+.input-request input[type="submit"]:hover {
+    filter: brightness(0.8);
+}
+
+.input-request select:focus {
+    filter: brightness(0.8);
+}
+
+.placeholder-table {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+}
