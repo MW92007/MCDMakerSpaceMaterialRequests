@@ -23,9 +23,9 @@ const materialRules = {
         step: 1
     },
     Resin: {
-        unit: "milliliters",
-        min: 500,
-        step: 500
+        unit: "bottles",
+        min: 1,
+        step: 1
     },
     Plywood_Sheet: {
         unit: "sheets",

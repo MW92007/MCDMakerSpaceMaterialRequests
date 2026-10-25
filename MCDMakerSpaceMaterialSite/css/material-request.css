@@ -1,8 +1,14 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 .input-request {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 5rem 0;
+    padding: 2.5rem 0;
 }
 
 .input-request div {
@@ -39,9 +45,79 @@
     filter: brightness(0.8);
 }
 
-.placeholder-table {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 2rem;
+.material-request-material-types th {
+    border-bottom: 1px solid var(--text-border);
+    padding: 0.5rem;
 }
+
+#table-material-type,
+#table-material-unit,
+#table-material-use,
+#table-material-how-to-use {
+    text-align: left;
+}
+
+#table-material-use {
+
+    width: 20%;
+
+}
+
+.material-cards {
+    display: flex;
+    justify-content: space-between;
+    min-height: 25rem;
+    margin: 1rem 1rem;
+    overflow: visible;
+
+    scrollbar-color: var(--text-border) var(--input-background);
+    scrollbar-width: thin;  
+}
+
+
+.material-request-material-images {
+    flex: 1;
+
+    overflow-y: hidden;
+}
+
+#material-request-search-image {
+    width: 100%;
+    height: 85%;
+}
+
+.material-request-image-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.material-request-image-navigation button {
+
+    background-color: var(--input-background);
+    width: 3rem;
+    height: 3rem;
+
+    cursor: pointer;
+}
+
+.material-request-material-types {
+    flex: 2;
+}
+
+.material-request-notifications {
+    width: 15%;
+ }
+
+.material-request-notifications p {
+    font-size: .8rem;
+ }
+
+ .material-request-notifications i {
+    padding-right: 1rem;
+    color: red;
+    font-size: 2rem;
+ }
+
+
