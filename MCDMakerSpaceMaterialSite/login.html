@@ -29,9 +29,12 @@
     <main>
         <div class="login-container">
             <h1>Login to Makerspace</h1>
-            <form action="/login" method="post">
-                <label for="username-input">Username:</label>
-                <input required type="text" id="username-input" name="username" placeholder="Enter Username (@pitt.edu)">
+            <form id="login-form">
+            <label for="email-input">Email:</label>
+            <input required type="email"
+                id="email-input"
+                name="email"
+                placeholder="Enter Email (@pitt.edu)">
                 <br><br>
                 <label for="password-input">Password:</label>
                 <input required type="password" id="password-input" name="password" placeholder="Enter Password">

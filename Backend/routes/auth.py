@@ -8,8 +8,6 @@ auth_routes = Blueprint("auth_routes", __name__)
 
 #creates POST endpoint
 @auth_routes.route("/login", methods=["POST"])
-
-@auth_routes.route("/login", methods=["POST"])
 def login():
     data = request.get_json(silent=True) or {}
 
