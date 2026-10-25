@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="css/material-request.css">
     <title>Makerspace Lab</title>
 </head>
+
 <body>
     <header>
         <nav>
@@ -20,18 +22,114 @@
             <div class="nav-spacer"></div>
 
             <ul class="nav-accounts">
-                <li><a href="dashboard.html"><i class="bi bi-box2-fill"></i></a></li>
-                <li><a href="login.html"><i class="bi bi-person-fill-exclamation"></i></a></li>
+                <li><a href="dashboard.html">Dashboard <i class="bi bi-box2-fill"></i></a></li>
+                <li><a href="login.html">Login <i class="bi bi-person-fill-exclamation"></i></a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        
-        <section>
-            <div class="materials-table placeholder-table">
 
-                <img src="https://placehold.co/1000x500.png" alt="Placeholder Image">
+        <section class="card-container material-cards">
+            <div class="card material-request-material-images">
+
+                <img src="images/material_type_images/pla-filament.png" alt="Material Images" id="material-request-search-image">
+
+                <div class="material-request-image-navigation">
+                    <button id="material-image-left"><</button>
+                    <p id="material-imageindex-number">PLA Filament [1/8]</p>
+                    <button id="material-image-right">></button>
+                </div>
+
+            </div>
+            <div class="card material-request-material-types">
+                <h3>Material Types</h3>
+                <hr>
+
+                <table>
+                    <tr>
+                        <th id="table-material-type">Type</th>
+                        <th id="table-material-unit">Unit</th>
+                        <th id="table-material-use">Use</th>
+                        <th id="table-material-how-to-use">How To Use</th>
+                    </tr>
+
+                    <tr>
+                        <th>PLA Filament</th>
+                        <th>Spools (1kg)</th>
+                        <th>3D Printing .stl Objects</th>
+                        <th>FDM Printer</th>
+                    </tr>
+                    <tr>
+                        <th>PETG Filament</th>
+                        <th>Spools (1kg)</th>
+                        <th>3D Printing .stl Objects</th>
+                        <th>FDM Printer</th>
+                    </tr>
+                    <tr>
+                        <th>Resin</th>
+                        <th>Bottles (500ml)</th>
+                        <th>3D Printing .stl Objects</th>
+                        <th>Resin Printer</th>
+                    </tr>
+                    <tr>
+                        <th>Plywood Sheet</th>
+                        <th>Sheets (2x4ft)</th>
+                        <th>Construction and Crafting</th>
+                        <th>Cutting and Assembly</th>
+                    </tr>
+                    <tr>
+                        <th>Acrylic Sheet</th>
+                        <th>Sheets (12x24in)</th>
+                        <th>Construction and Crafting</th>
+                        <th>Cutting and Assembly</th>
+                    </tr>
+                    <tr>
+                        <th>Adhesive Vinyl</th>
+                        <th>Rolls (yards)</th>
+                        <th>Construction and Crafting</th>
+                        <th>Cutting and Assembly</th>
+                    </tr>
+                    <tr>
+                        <th>Fasteners</th>
+                        <th>Assorted Boxes</th>
+                        <th>Construction and Crafting</th>
+                        <th>Cutting and Assembly</th>
+                    </tr>
+                    <tr>
+                        <th>Wood Glue</th>
+                        <th>Bottles</th>
+                        <th>Construction and Crafting</th>
+                        <th>Cutting and Assembly</th>
+                    </tr>
+                </table>
+
+            </div>
+            <div class="card material-request-notifications">
+                <div class="info-card" id="notification-required-login">
+                    <i class="bi bi-patch-exclamation-fill"></i>
+                    <p><strong>Login</strong> required</p>
+                </div>
+                <div class="info-card" id="notification-required-material-type">
+                    <i class="bi bi-patch-exclamation-fill"></i>
+                    <p><strong>Material type</strong> required</p>
+                </div>
+                <div class="info-card" id="notification-required-course-code">
+                    <i class="bi bi-patch-exclamation-fill"></i>
+                    <p><strong>Course code</strong> required</p>
+                </div>
+                <div class="info-card" id="notification-required-term">
+                    <i class="bi bi-patch-exclamation-fill"></i>
+                    <p><strong>Term</strong> required</p>   
+                </div>
+                <div class="info-card" id="notification-required-quantity">
+                    <i class="bi bi-patch-exclamation-fill"></i>
+                    <p><strong>Quantity</strong> required</p>
+                </div>
+                <div class="info-card" id="notification-required-reason">
+                    <i class="bi bi-patch-exclamation-fill"></i>
+                    <p><strong>Reason</strong> required</p>
+                </div>
 
             </div>
         </section>
@@ -40,36 +138,42 @@
 
             <form class="input-request" id="material-request-form">
                 <div><select required>
-                    <option value="">Select Term</option>
-                    <option value="Fall 26-27">Fall 26-27</option>
-                    <option value="Spring 27-28">Spring 27-28</option>
-                </select></div>
-                <div><input required type="text" placeholder="Enter course code..." name="course-code" maxLength="20"></div>
+                        <option value="">Select Term</option>
+                        <option value="Fall 26-27">Fall 26-27</option>
+                        <option value="Spring 27-28">Spring 27-28</option>
+                    </select></div>
+                <div><input required type="text" placeholder="Enter course code..." name="course-code" maxLength="20">
+                </div>
                 <div><select required name="material-type" id="material-type">
-                    <option value="">Select Material Type</option>
-                    <option value="PLA_Filament">PLA Filament</option>
-                    <option value="PETG_Filament">PETG Filament</option>
-                    <option value="Resin">Resin</option>
-                    <option value="Plywood_Sheet">Plywood Sheet</option>
-                    <option value="Acrylic_Sheet">Acrylic Sheet</option>
-                    <option value="Adhesive_Vinyl">Adhesive Vinyl</option>
-                    <option value="Fasteners">Fasteners</option>
-                    <option value="Wood_Glue">Wood Glue</option>
-                </select></div>
-                <div><input required disabled type="number" placeholder="Select material type..." name="quantity" id="quantity"></div>
+                        <option value="">Select Material Type</option>
+                        <option value="PLA_Filament">PLA Filament</option>
+                        <option value="PETG_Filament">PETG Filament</option>
+                        <option value="Resin">Resin</option>
+                        <option value="Plywood_Sheet">Plywood Sheet</option>
+                        <option value="Acrylic_Sheet">Acrylic Sheet</option>
+                        <option value="Adhesive_Vinyl">Adhesive Vinyl</option>
+                        <option value="Fasteners">Fasteners</option>
+                        <option value="Wood_Glue">Wood Glue</option>
+                    </select></div>
+                <div><input required disabled type="number" placeholder="Select material type..." name="quantity"
+                        id="quantity"></div>
                 <div><input required type="date" placeholder="Enter date..." name="date"></div>
                 <!-- This will need to be locked to the current date. -->
-                <div><input required type="text" placeholder="Enter reason..." name="purpose" maxLength="500"></div>
+                <br>
+                <div id="reason-input"><input required type="text" placeholder="Enter reason..." name="purpose"
+                        maxLength="500"></div>
                 <div><input type="submit" value="Submit Request"></div>
             </form>
 
         </section>
-        
+
     </main>
 
     <footer>
         <p>&copy; 2026 MakerSpace Lab. All rights reserved.</p>
     </footer>
 
+    <script src="js/material_request.js"></script>
     <script src="js/material_submission.js"></script>
+    <script src="js/dashboard_access.js"></script>
 </body>
