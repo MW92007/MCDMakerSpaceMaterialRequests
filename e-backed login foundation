@@ -1,0 +1,15 @@
+[1mdiff --git a/Backend/app.py b/Backend/app.py[m
+[1mindex ed19219..069ad49 100644[m
+[1m--- a/Backend/app.py[m
+[1m+++ b/Backend/app.py[m
+[36m@@ -4,6 +4,10 @@[m [mfrom flask_cors import CORS[m
+ from routes.requests import request_routes[m
+ from routes.auth import auth_routes[m
+ [m
+[32m+[m[32mimport os[m
+[32m+[m[32mfrom dotenv import load_dotenv[m
+[32m+[m[32mfrom flask_session import Session[m
+[32m+[m
+ app = Flask(__name__)[m
+ [m
+ CORS(app, resources={[m

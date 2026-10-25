@@ -1,15 +1,56 @@
 from flask import Flask
+
 #fixing website connectivity error
 from flask_cors import CORS
 from routes.requests import request_routes
 from routes.auth import auth_routes
 
-app = Flask(__name__)
+#allows for login and auth
+import os
+from dotenv import load_dotenv
+from flask_login import LoginManager
+from data.users import get_user_by_email
 
+#alolows database connectivity
+import os
+from dotenv import load_dotenv
+from flask_session import Session
+
+#configures flask
+app = Flask(__name__)
+app.config["secret_key"] = os.getenv("flask_secret_key")
+
+login_manager = LoginManager()
+login_manager.init_app(app)
+
+#lets flask reload users over multiple requests and uses email to find role and acitve status
+@login_manager.user_loader
+def load_user(user_id):
+    from database import connect_db
+    from models.users import User
+
+    with connect_db() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT email
+                FROM app_user
+                WHERE user_id = %s
+                """,
+                (user_id,)
+            )
+            row = cur.fetchone()
+
+    if row is None:
+        return None
+
+    return get_user_by_email(row[0])
+
+#fixing website connectivity
 CORS(app, resources={
     r"/requests": {"origins": ["http://127.0.0.1:5501"]},
     r"/login": {"origins": ["http://127.0.0.1:5501"]}
-})
+}, supports_credentials=True)
 
 app.register_blueprint(request_routes)
 app.register_blueprint(auth_routes)
