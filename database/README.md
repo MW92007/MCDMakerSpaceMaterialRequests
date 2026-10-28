@@ -4,7 +4,13 @@ We're using PostgreSQL hosted on Supabase so we can all use the same database an
 
 ## Files
 
-'schema.sql' - makes all the tables and adds starter data
+`schema.sql` - makes all the tables and adds starter data
+
+`seed.sql` - makes fake users from the brief for testing purposes
+
+`pageQueries.sql` - queries each page needs
+
+`updates/` - changes to the database, run in order after schema.sql
 
 I will run everything on Supabase and maintain it
 
@@ -16,7 +22,7 @@ I will send the connection string, don't put the string on Github because it con
 1. Make a '.env' file in the project folder:
 
 ```
-    DATABASE_URL=the connection string I send
+    database_url=the connection string I send
 ```
 
 2. Add '.env' to the gitignore (I will do this no need to do this step)
@@ -59,7 +65,7 @@ This is a quick rundown of how everything in the database fits together, lmk if 
 
 - **Requests:** each request is a row in `request` and the material they want goes in `request_item`
 
-- **Term:** the database needs a `term_id` for each request right now. You can get the current one with `select term_id from term where current_date between start_date and end_date;` (I'm working on making this automatic)
+- **Term:** `term_id` gets filled in automaticallt now, it can be left out
 
 - **Statuses:** `Pending`, `Approved`, `Denied`, `Collected`, `Cancelled`. New requests auto start as Pending
 
@@ -70,3 +76,9 @@ This is a quick rundown of how everything in the database fits together, lmk if 
 - **IDs:** the database makes them automatically
 
 - **Dropdowns:** the materials list is in `material` and denial reasons are in `decision_reason`
+
+- **2FA** - `totp_secret` stores each user's authenticator secret, `totp_enabled` is off until they finish setup
+
+- **Staff roles:** `staff_role` on `staff` is either `technician` or `staff` 
+
+- **Test logins:** `technician@example.edu` and `test.student@example.edu`, passwords are both `makerspace123`
