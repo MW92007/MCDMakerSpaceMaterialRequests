@@ -1,1 +1,1 @@
-*.sql linguist-detectable=PLpgSQL
+*.sql linguist-language=PLpgSQL
