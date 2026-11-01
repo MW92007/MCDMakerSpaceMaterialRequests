@@ -82,3 +82,5 @@ This is a quick rundown of how everything in the database fits together, lmk if 
 - **Staff roles:** `staff_role` on `staff` is either `technician` or `staff` 
 
 - **Test logins:** `technician@example.edu` and `test.student@example.edu`, passwords are both `makerspace123`
+
+- **Inventory:** `inventory` has one row per tracked material. When something gets picked up, subtract it with `update inventory set qty_on_hand = qty_on_hand - %s, updated_at = now() where material_id = %s;` it will error if there isn't enough on hand 
