@@ -76,7 +76,6 @@ def add_request(request_data):
             "overall_status": status
         }
 
-
 #retrieve requests from database
 def get_requests():
     with connect_db() as conn:
@@ -114,3 +113,53 @@ def get_requests():
                 for row in rows
             ]
 
+#gets requests for only one student
+def get_requests_by_student(student_id):
+    with connect_db() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute("""
+                select
+                    r.request_id,
+                    r.student_id,
+                    r.term_id,
+                    r.purpose,
+                    r.course_code,
+                    r.date_needed,
+                    r.submitted_at,
+                    m.material_name,
+                    m.unit_of_measure,
+                    ri.qty_requested,
+                    ri.status
+                from request as r
+                join request_item as ri
+                    on r.request_id = ri.request_id
+                join material as m
+                    on ri.material_id = m.material_id
+                where r.student_id = %s
+                order by r.submitted_at desc;
+            """, (student_id,))
+
+            rows = cursor.fetchall()
+            columns = [column.name for column in cursor.description]
+
+            return [
+                {
+                    **dict(zip(columns, row)),
+                    "submitted_at": row[6].isoformat()
+                }
+                for row in rows
+            ]
+
+#finds student record that matches logged in user
+def get_student_id_by_user_id(user_id):
+    with connect_db() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute("""
+                SELECT student_id
+                FROM student
+                WHERE user_id = %s;
+            """, (user_id,))
+
+            row = cursor.fetchone()
+
+            return row[0] if row else None

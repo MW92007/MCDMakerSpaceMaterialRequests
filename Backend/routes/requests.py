@@ -1,6 +1,5 @@
 from flask import Blueprint, request, jsonify
 from data.requests import add_request, get_requests, get_requests_by_student, get_student_id_by_user_id
-from routes.permissions import technician_required
 from flask_login import current_user
 from routes.permissions import technician_required, student_required
 
@@ -11,7 +10,7 @@ request_routes = Blueprint("request_routes", __name__)
 @request_routes.route("/requests", methods=["POST"])
 @student_required
 def create_request():
-    data = request.get_json()
+    data = request.get_json(silent=True)
 
     if not isinstance(data, dict):
         return jsonify({"error": "Invalid request data."}), 400
