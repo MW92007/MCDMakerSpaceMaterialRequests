@@ -48,7 +48,7 @@ Don't use the Supabase Python Library pls it won't work with how I set it up
 
 ## Important
 
-Free supabase projects pause their services if nobody touches them for a week, but that probably won't be and issue
+Free supabase projects pause their services if nobody touches them for a week, but that probably won't be an issue
 
 ## Local copy
 
