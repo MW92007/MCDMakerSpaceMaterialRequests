@@ -41,3 +41,8 @@ order by r.submitted_at;
 select reason_id, reason_label 
 from decision_reason;
 
+-- Inventory: What's in stock
+select m.material_name, i.qty_on_hand, m.unit_of_measure, i.updated_at
+from inventory i
+join material m on i.material_id = m.material_id
+order by m.material_name;
