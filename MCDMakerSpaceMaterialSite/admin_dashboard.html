@@ -6,31 +6,212 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/styles.css">
-    <title>Makerspace Lab</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <title>Makerspace Lab - Admin</title>
 </head>
 
 <body>
-    <header>
-        <nav>
-            <ul class="nav-main">
-                <li><a href="index.html" id="nav-makerspace">Makerspace Lab</a></li>
-                <li><a href="material_request.html">Material Request</a></li>
-                <li><a href="about.html">About</a></li>
-            </ul>
-
-            <div class="nav-spacer"></div>
-
-            <ul class="nav-accounts">
-                <li><a href="dashboard.html">Dashboard <i class="bi bi-box2-fill"></i></a></li>
-                <li><a href="login.html">Login <i class="bi bi-person-fill-exclamation"></i></a></li>
-            </ul>
-        </nav>
+    <header>    
     </header>
 
     <main>
-        <section>
-            <h1>Admin Dashboard</h1>
-            <p>Welcome to the admin dashboard. Here you can manage users, view material requests, and access other administrative tools.</p>
+
+        <section class="dashboard-section">
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th id="dashboard-term">Term</th>
+                        <th id="dashboard-course-code">Course Code</th>
+                        <th id="dashboard-type">Type</th>
+                        <th id="dashboard-amount">Amount</th>
+                        <th id="dashboard-reasoning">Reasoning</th>
+                        <th id="dashboard-status">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2027-2028</td>
+                        <td>CN92008</td>
+                        <td>Resin</td>
+                        <td>1 Bottle</td>
+                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
+                        <td>
+                            <i class="bi bi-x-circle-fill status-active" id="dashboard-status-x"></i>
+                            <i class="bi bi-question-circle-fill" id="dashboard-status-pending"></i>
+                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2025-2026</td>
+                        <td>CN93021</td>
+                        <td>TPU Filament</td>
+                        <td>10 Sheets</td>
+                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
+                        <td>
+                            <i class="bi bi-x-circle-fill" id="dashboard-status-x"></i>
+                            <i class="bi bi-question-circle-fill status-active" id="dashboard-status-pending"></i>
+                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2027-2028</td>
+                        <td>CN92007</td>
+                        <td>PETG Filament</td>
+                        <td>2 Spools</td>
+                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
+                        <td>
+                            <i class="bi bi-x-circle-fill" id="dashboard-status-x"></i>
+                            <i class="bi bi-question-circle-fill status-active" id="dashboard-status-pending"></i>
+                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2027-2028</td>
+                        <td>CN92008</td>
+                        <td>Resin</td>
+                        <td>3 Spools</td>
+                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
+                        <td>
+                            <i class="bi bi-x-circle-fill" id="dashboard-status-x"></i>
+                            <i class="bi bi-question-circle-fill status-active" id="dashboard-status-pending"></i>
+                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2025-2026</td>
+                        <td>CN92015</td>
+                        <td>ABS Filament</td>
+                        <td>2 Spools</td>
+                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
+                        <td>
+                            <i class="bi bi-x-circle-fill status-active" id="dashboard-status-x"></i>
+                            <i class="bi bi-question-circle-fill" id="dashboard-status-pending"></i>
+                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2025-2026</td>
+                        <td>CN93021</td>
+                        <td>PLA Filament</td>
+                        <td>1 Bottle</td>
+                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
+                        <td>
+                            <i class="bi bi-x-circle-fill status-active" id="dashboard-status-x"></i>
+                            <i class="bi bi-question-circle-fill" id="dashboard-status-pending"></i>
+                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2027-2028</td>
+                        <td>CN92015</td>
+                        <td>PLA Filament</td>
+                        <td>3 Spools</td>
+                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
+                        <td>
+                            <i class="bi bi-x-circle-fill" id="dashboard-status-x"></i>
+                            <i class="bi bi-question-circle-fill status-active" id="dashboard-status-pending"></i>
+                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2027-2028</td>
+                        <td>CN92008</td>
+                        <td>PETG Filament</td>
+                        <td>5 Spools</td>
+                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
+                        <td>
+                            <i class="bi bi-x-circle-fill" id="dashboard-status-x"></i>
+                            <i class="bi bi-question-circle-fill status-active" id="dashboard-status-pending"></i>
+                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2027-2028</td>
+                        <td>CN92007</td>
+                        <td>ABS Filament</td>
+                        <td>10 Sheets</td>
+                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
+                        <td>
+                            <i class="bi bi-x-circle-fill" id="dashboard-status-x"></i>
+                            <i class="bi bi-question-circle-fill status-active" id="dashboard-status-pending"></i>
+                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2025-2026</td>
+                        <td>CN92015</td>
+                        <td>Resin</td>
+                        <td>10 Sheets</td>
+                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
+                        <td>
+                            <i class="bi bi-x-circle-fill status-active" id="dashboard-status-x"></i>
+                            <i class="bi bi-question-circle-fill" id="dashboard-status-pending"></i>
+                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2026-2027</td>
+                        <td>CN93021</td>
+                        <td>Resin</td>
+                        <td>3 Spools</td>
+                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
+                        <td>
+                            <i class="bi bi-x-circle-fill" id="dashboard-status-x"></i>
+                            <i class="bi bi-question-circle-fill status-active" id="dashboard-status-pending"></i>
+                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2027-2028</td>
+                        <td>CN92008</td>
+                        <td>PETG Filament</td>
+                        <td>3 Spools</td>
+                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
+                        <td>
+                            <i class="bi bi-x-circle-fill status-active" id="dashboard-status-x"></i>
+                            <i class="bi bi-question-circle-fill" id="dashboard-status-pending"></i>
+                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2026-2027</td>
+                        <td>CN11167</td>
+                        <td>Wood Planks</td>
+                        <td>3 Planks</td>
+                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
+                        <td>
+                            <i class="bi bi-x-circle-fill status-active" id="dashboard-status-x"></i>
+                            <i class="bi bi-question-circle-fill" id="dashboard-status-pending"></i>
+                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2026-2027</td>
+                        <td>CN13313</td>
+                        <td>Gummy Bears</td>
+                        <td>3 Bags</td>
+                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
+                        <td>
+                            <i class="bi bi-x-circle-fill status-active" id="dashboard-status-x"></i>
+                            <i class="bi bi-question-circle-fill" id="dashboard-status-pending"></i>
+                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </section>
     </main>
 
@@ -38,7 +219,9 @@
         <p>&copy; 2026 Makerspace Lab. All rights reserved.</p>
     </footer>
 
+    <script src="js/dashboard.js"></script>
     <script src="js/dashboard_access.js"></script>
+    <script src="js/navbar.js"></script>
 </body>
 
 </html>

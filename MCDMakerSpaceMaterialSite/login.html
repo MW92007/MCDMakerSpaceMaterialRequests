@@ -10,34 +10,43 @@
 </head>
 <body>
     <header>
-        <nav>
-            <ul class="nav-main">
-                <li><a href="index.html" id="nav-makerspace">Makerspace Lab</a></li>
-                <li><a href="material_request.html">Material Request</a></li>
-                <li><a href="about.html">About</a></li>
-            </ul>
-
-            <div class="nav-spacer"></div>
-
-            <ul class="nav-accounts">
-                <li><a href="dashboard.html">Dashboard <i class="bi bi-box2-fill"></i></a></li>
-                <li><a href="login.html">Login <i class="bi bi-person-fill-exclamation"></i></a></li>
-            </ul>
-        </nav>
     </header>
 
     <main>
         <div class="login-container">
             <h1>Login to Makerspace</h1>
-            <form action="/login" method="post">
-                <label for="username-input">Username:</label>
-                <input required type="text" id="username-input" name="username" placeholder="Enter Username (@pitt.edu)">
+            <form id="login-form">
+                <label for="email-input">Email:</label>
+                <input required type="email"
+                    id="email-input"
+                    name="email"
+                    placeholder="Enter Email (@pitt.edu)">
                 <br><br>
                 <label for="password-input">Password:</label>
-                <input required type="password" id="password-input" name="password" placeholder="Enter Password">
+                <input required type="password"
+                    id="password-input"
+                    name="password"
+                    placeholder="Enter Password">
                 <br><br>
                 <button type="submit" value="Login">Login</button>
             </form>
+            <!-- 2fa verification -->
+            <div id="two-factor-section" style="display: none;">
+                <h2>Two-Factor Authentication</h2>
+                <p>Enter the six-digit code from Google Authenticator.</p>
+                <input
+                    type="text"
+                    id="authenticator-code"
+                    placeholder="Enter 6-digit code"
+                    maxlength="6"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                >
+                <br><br>
+                <button type="button" id="verify-2fa-button">
+                    Verify Code
+                </button>
+            </div>
         </div>
     </main>
 
@@ -47,5 +56,6 @@
 
     <script src="js/login.js"></script>
     <script src="js/dashboard_access.js"></script>
+    <script src="js/navbar.js"></script>
 </body>
 </html>
