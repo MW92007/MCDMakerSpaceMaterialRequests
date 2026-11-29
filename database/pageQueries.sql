@@ -41,40 +41,25 @@ order by r.submitted_at;
 select reason_id, reason_label 
 from decision_reason;
 
--- Inventory: What's in stock
-select m.material_name, i.qty_on_hand, m.unit_of_measure, i.updated_at
-from inventory i
-join material m on i.material_id = m.material_id
-order by m.material_name;
+-- Admin dashboard: buttons
 
--- Admin dashboard: semester report
--- One row per semester and the material that got requested
--- cost is only what actually got picked up
+-- Find the logged in technician's staff_id (for decided_by)
+select staff_id from staff where user_id = %s;
 
-select t.term_name,
-	m.material_name,
-	count(*) as times_requested,
-	sum(ri.qty_requested) as qty_requested,
-	sum(case when ri.status in ('Approved', 'Collected') then ri.qty_approved else 0 end) as qty_approved,
-	sum(case when ri.status = 'Denied' then 1 else 0 end) as times_denied,
-	sum(case when ri.status = 'Collected' then ri.qty_approved else 0 end) as qty_given_out,
-	sum(case when ri.status = 'Collected' then ri.qty_approved * m.unit_cost else 0 end) as cost
-from request_item ri
-join request r on ri.request_id = r.request_id 
-join term t on r.term_id = t.term_id 
-join material m on ri.material_id = m.material_id
-group by t.term_name, t.start_date, m.material_name 
-order by t.start_date, m.material_name;
+-- Approve button (qty_approved can be less than they asked for, but not more)
+-- %s order: qty_approved, staff_id, request_item_id
+update request_item 
+set status = 'Approved', qty_approved = %s, decided_by = %s, decided_at = now()
+where request_item_id = %s and status = 'Pending';
 
--- Admin dashboard: total spent each semester
+-- Deny button (the database won't allow a denial without a reason)
+-- %s order: reason_id, decision_note, staff_id, request_item_id
+update request_item 
+set status = 'Denied', reason_id = %s, decision_note = %s, decided_by = %s, decided_at = now()
+where request_item_id = %s and status = 'Pending'; 
 
-select t.term_name, sum(ri.qty_approved * m.unit_cost) as total_cost
-from request_item ri
-join request r on ri.request_id = r.request_id
-join term t on r.term_id = t.term_id 
-join material m on ri.material_id = m.material_id 
-where ri.status = 'Collected'
-group by t.term_name, t.start_date 
-order by t.start_date;
-
-
+-- Picked up button (only works on approved items)
+ -- %s: request_item_id 
+update request_item 
+set status = 'Collected', collected_at = now()
+where request_item_id = %s and status = 'Approved';
