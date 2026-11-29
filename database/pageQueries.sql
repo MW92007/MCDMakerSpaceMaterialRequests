@@ -41,8 +41,25 @@ order by r.submitted_at;
 select reason_id, reason_label 
 from decision_reason;
 
--- Inventory: What's in stock
-select m.material_name, i.qty_on_hand, m.unit_of_measure, i.updated_at
-from inventory i
-join material m on i.material_id = m.material_id
-order by m.material_name;
+-- Admin dashboard: buttons
+
+-- Find the logged in technician's staff_id (for decided_by)
+select staff_id from staff where user_id = %s;
+
+-- Approve button (qty_approved can be less than they asked for, but not more)
+-- %s order: qty_approved, staff_id, request_item_id
+update request_item 
+set status = 'Approved', qty_approved = %s, decided_by = %s, decided_at = now()
+where request_item_id = %s and status = 'Pending';
+
+-- Deny button (the database won't allow a denial without a reason)
+-- %s order: reason_id, decision_note, staff_id, request_item_id
+update request_item 
+set status = 'Denied', reason_id = %s, decision_note = %s, decided_by = %s, decided_at = now()
+where request_item_id = %s and status = 'Pending'; 
+
+-- Picked up button (only works on approved items)
+ -- %s: request_item_id 
+update request_item 
+set status = 'Collected', collected_at = now()
+where request_item_id = %s and status = 'Approved';
