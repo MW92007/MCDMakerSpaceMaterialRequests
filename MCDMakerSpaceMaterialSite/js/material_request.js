@@ -22,6 +22,38 @@ const materialImages = {
 
 }
 
+const missingIcon = "bi-patch-exclamation-fill";
+const fulfilledIcon = "bi-patch-check-fill";
+
+const notificationForm = document.getElementById("material-request-form");
+
+const notificationFields = [
+    { name: "term", note: document.getElementById("notification-required-term") },
+    { name: "course-code", note: document.getElementById("notification-required-course-code") },
+    { name: "material-type", note: document.getElementById("notification-required-material-type") },
+    { name: "quantity", note: document.getElementById("notification-required-quantity") },
+    { name: "purpose", note: document.getElementById("notification-required-reason") }
+];
+
+function setNotificationIcon(note, filled) {
+    const icon = note.querySelector("i");
+    icon.classList.remove(missingIcon, fulfilledIcon);
+    icon.classList.add(filled ? fulfilledIcon : missingIcon);
+    icon.classList.toggle("done", filled);
+}
+
+function updateNotifications() {
+    notificationFields.forEach(function (field) {
+        const input = notificationForm.elements[field.name];
+        const filled = input && input.value.trim() !== "";
+        setNotificationIcon(field.note, filled);
+    });
+}
+
+notificationForm.addEventListener("input", updateNotifications);
+notificationForm.addEventListener("change", updateNotifications);
+updateNotifications();
+
 document.addEventListener("DOMContentLoaded", function () {
     const materialTypeSelect = document.getElementById("material-type");
     const materialImage = document.getElementById("material-request-search-image");
@@ -40,7 +72,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         materialTypeSelect.value = materialType;
         materialImage.src = material.images[0];
-        materialImageIndexNumber.textContent = `${materialType} [${materialTypes.indexOf(materialType) + 1}/${materialTypes.length}]`;
+        const displayName = materialType.replace(/_/g, " ");
+        materialImageIndexNumber.textContent = `${displayName} [${materialTypes.indexOf(materialType) + 1}/${materialTypes.length}]`;
     }
 
     function changeMaterial(direction) {
@@ -53,18 +86,22 @@ document.addEventListener("DOMContentLoaded", function () {
         showMaterial(materialTypes[nextIndex]);
     }
 
-    leftButton.addEventListener("click", function(event) {
+    leftButton.addEventListener("click", function (event) {
         event.preventDefault();
         changeMaterial(-1);
     });
 
-    rightButton.addEventListener("click", function(event) {
+    rightButton.addEventListener("click", function (event) {
         event.preventDefault();
         changeMaterial(1);
     });
 
-    materialTypeSelect.addEventListener("change", function() {
+    materialTypeSelect.addEventListener("change", function () {
         showMaterial(materialTypeSelect.value);
     });
 
+    const initial = materialImages[materialTypeSelect.value] ? materialTypeSelect.value : materialTypes[0];
+
+    showMaterial(initial);
+    updateNotifications();
 });

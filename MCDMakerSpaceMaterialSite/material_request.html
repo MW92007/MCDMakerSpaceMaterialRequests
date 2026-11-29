@@ -41,52 +41,52 @@
                     </tr>
 
                     <tr>
-                        <th>PLA Filament</th>
-                        <th>Spools (1kg)</th>
-                        <th>3D Printing .stl Objects</th>
-                        <th>FDM Printer</th>
+                        <td>PLA Filament</td>
+                        <td>Spools (1kg)</td>
+                        <td>3D Printing .stl Objects</td>
+                        <td>FDM Printer</td>
                     </tr>
                     <tr>
-                        <th>PETG Filament</th>
-                        <th>Spools (1kg)</th>
-                        <th>3D Printing .stl Objects</th>
-                        <th>FDM Printer</th>
+                        <td>PETG Filament</td>
+                        <td>Spools (1kg)</td>
+                        <td>3D Printing .stl Objects</td>
+                        <td>FDM Printer</td>
                     </tr>
                     <tr>
-                        <th>Resin</th>
-                        <th>Bottles (500ml)</th>
-                        <th>3D Printing .stl Objects</th>
-                        <th>Resin Printer</th>
+                        <td>Resin</td>
+                        <td>Bottles (500ml)</td>
+                        <td>3D Printing .stl Objects</td>
+                        <td>Resin Printer</td>
                     </tr>
                     <tr>
-                        <th>Plywood Sheet</th>
-                        <th>Sheets (2x4ft)</th>
-                        <th>Construction and Crafting</th>
-                        <th>Cutting and Assembly</th>
+                        <td>Plywood Sheet</td>
+                        <td>Sheets (2x4ft)</td>
+                        <td>Construction and Crafting</td>
+                        <td>Cutting and Assembly</td>
                     </tr>
                     <tr>
-                        <th>Acrylic Sheet</th>
-                        <th>Sheets (12x24in)</th>
-                        <th>Construction and Crafting</th>
-                        <th>Cutting and Assembly</th>
+                        <td>Acrylic Sheet</td>
+                        <td>Sheets (12x24in)</td>
+                        <td>Construction and Crafting</td>
+                        <td>Cutting and Assembly</td>
                     </tr>
                     <tr>
-                        <th>Adhesive Vinyl</th>
-                        <th>Rolls (yards)</th>
-                        <th>Construction and Crafting</th>
-                        <th>Cutting and Assembly</th>
+                        <td>Adhesive Vinyl</td>
+                        <td>Rolls (yards)</td>
+                        <td>Construction and Crafting</td>
+                        <td>Cutting and Assembly</td>
                     </tr>
                     <tr>
-                        <th>Fasteners</th>
-                        <th>Assorted Boxes</th>
-                        <th>Construction and Crafting</th>
-                        <th>Cutting and Assembly</th>
+                        <td>Fasteners</td>
+                        <td>Assorted Boxes</td>
+                        <td>Construction and Crafting</td>
+                        <td>Cutting and Assembly</td>
                     </tr>
                     <tr>
-                        <th>Wood Glue</th>
-                        <th>Bottles</th>
-                        <th>Construction and Crafting</th>
-                        <th>Cutting and Assembly</th>
+                        <td>Wood Glue</td>
+                        <td>Bottles</td>
+                        <td>Construction and Crafting</td>
+                        <td>Cutting and Assembly</td>
                     </tr>
                 </table>
 
@@ -123,7 +123,7 @@
         <section>
 
             <form class="input-request" id="material-request-form">
-                <div><select required>
+                <div><select required name="request-term" id="term">
                         <option value="">Select Term</option>
                         <option value="Fall 26-27">Fall 26-27</option>
                         <option value="Spring 27-28">Spring 27-28</option>
@@ -144,7 +144,7 @@
                 <div><input required disabled type="number" placeholder="Select material type..." name="quantity"
                         id="quantity"></div>
                 <div><input required type="date" placeholder="Enter date..." name="date"></div>
-                <!-- This will need to be locked to the current date. -->
+
                 <br>
                 <div id="reason-input"><input required type="text" placeholder="Enter reason..." name="purpose"
                         maxLength="500"></div>

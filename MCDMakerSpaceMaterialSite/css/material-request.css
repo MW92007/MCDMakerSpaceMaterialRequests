@@ -45,7 +45,7 @@
     filter: brightness(0.8);
 }
 
-.material-request-material-types th {
+.material-request-material-types th, .material-request-material-types td {
     border-bottom: 1px solid var(--text-border);
     padding: 0.5rem;
 }
@@ -110,14 +110,27 @@
     width: 15%;
  }
 
-.material-request-notifications p {
-    font-size: .8rem;
- }
+.material-request-notifications .info-card {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+}
 
- .material-request-notifications i {
-    padding-right: 1rem;
+.material-request-notifications i {
+    padding-right: 0;
     color: red;
     font-size: 2rem;
- }
+    flex-shrink: 0;
+}
 
+.material-request-notifications p {
+    font-size: 0.8rem;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
 
+.material-request-notifications i.done {
+    color: green;
+}

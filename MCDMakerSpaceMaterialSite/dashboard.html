@@ -12,12 +12,65 @@
 
 <body>
     <header>
-        
     </header>
 
     <main>
-
         <section class="dashboard-section">
+            <section class="dashboard-header">
+
+                <h1>My Dashboard</h1>
+
+                <section class="dashboard-filters">
+                    <div class="dashboard-filters-group">
+                        <p id="dashboard-filters-name">Name</p>
+                        <input type="text" id="dashboard-filters-name-search" placeholder="Name...">
+                    </div>
+
+                    <div class="dashboard-filters-group">
+                        <p id="dashboard-filters-term">Term</p>
+                        <select id="dashboard-filters-term-search">
+                        <option value="">Term...</option>
+                        <option value="2025-2026">2025-2026</option>
+                        <option value="2026-2027">2026-2027</option>
+                        <option value="2027-2028">2027-2028</option>
+                    </select>
+                    </div>
+                    <div class="dashboard-filters-group">
+                        <p id="dashboard-filters-course-code">Course Code</p>
+                        <input type="text" id="dashboard-filters-course-code-search" placeholder="Course Code...">
+                    </div>
+                    <div class="dashboard-filters-group">
+                        <p id="dashboard-filters-type">Type</p>
+                        <select id="dashboard-filters-type-search">
+                        <option value="">Type...</option>
+                        <option value="PLA Filament">PLA Filament</option>
+                        <option value="PETG Filament">PETG Filament</option>
+                        <option value="Resin">Resin</option>
+                        <option value="Plywood Sheet">Plywood Sheet</option>
+                        <option value="Acrylic Sheet">Acrylic Sheet</option>
+                        <option value="Adhesie Vinyl">Adhesie Vinyl</option>
+                        <option value="Fasteners">Fasteners</option>
+                        <option value="Wood Glue">Wood Glue</option>
+                    </select>
+                    </div>
+                    <div class="dashboard-filters-group">
+                        <p id="dashboard-filters-amount">Amount</p>
+                        <input type="number" id="dashboard-filters-amount-search" placeholder="Amount...">
+                    </div>
+                    <div class="dashboard-filters-group">
+                        <p id="dashboard-filters-status">Status</p>
+                        <select name="dashboard-filters-status-search" id="dashboard-filters-status-search">
+                        <option value="">Status...</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Denied">Denied</option>
+                    </select>
+                    </div>
+                    <i class="bi bi-search" id="dashboard-filters-search"></i>
+                    <i class="bi bi-trash3-fill" id="dashboard-filters-clear"></i>
+                </section>
+            </section>
+
             <table class="dashboard-table">
                 <thead>
                     <tr>
@@ -29,188 +82,7 @@
                         <th id="dashboard-status">Status</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>2027-2028</td>
-                        <td>CN92008</td>
-                        <td>Resin</td>
-                        <td>1 Bottle</td>
-                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
-                        <td>
-                            <i class="bi bi-x-circle-fill status-active" id="dashboard-status-x"></i>
-                            <i class="bi bi-question-circle-fill" id="dashboard-status-pending"></i>
-                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2025-2026</td>
-                        <td>CN93021</td>
-                        <td>TPU Filament</td>
-                        <td>10 Sheets</td>
-                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
-                        <td>
-                            <i class="bi bi-x-circle-fill" id="dashboard-status-x"></i>
-                            <i class="bi bi-question-circle-fill status-active" id="dashboard-status-pending"></i>
-                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2027-2028</td>
-                        <td>CN92007</td>
-                        <td>PETG Filament</td>
-                        <td>2 Spools</td>
-                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
-                        <td>
-                            <i class="bi bi-x-circle-fill" id="dashboard-status-x"></i>
-                            <i class="bi bi-question-circle-fill status-active" id="dashboard-status-pending"></i>
-                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2027-2028</td>
-                        <td>CN92008</td>
-                        <td>Resin</td>
-                        <td>3 Spools</td>
-                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
-                        <td>
-                            <i class="bi bi-x-circle-fill" id="dashboard-status-x"></i>
-                            <i class="bi bi-question-circle-fill status-active" id="dashboard-status-pending"></i>
-                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2025-2026</td>
-                        <td>CN92015</td>
-                        <td>ABS Filament</td>
-                        <td>2 Spools</td>
-                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
-                        <td>
-                            <i class="bi bi-x-circle-fill status-active" id="dashboard-status-x"></i>
-                            <i class="bi bi-question-circle-fill" id="dashboard-status-pending"></i>
-                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2025-2026</td>
-                        <td>CN93021</td>
-                        <td>PLA Filament</td>
-                        <td>1 Bottle</td>
-                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
-                        <td>
-                            <i class="bi bi-x-circle-fill status-active" id="dashboard-status-x"></i>
-                            <i class="bi bi-question-circle-fill" id="dashboard-status-pending"></i>
-                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2027-2028</td>
-                        <td>CN92015</td>
-                        <td>PLA Filament</td>
-                        <td>3 Spools</td>
-                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
-                        <td>
-                            <i class="bi bi-x-circle-fill" id="dashboard-status-x"></i>
-                            <i class="bi bi-question-circle-fill status-active" id="dashboard-status-pending"></i>
-                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2027-2028</td>
-                        <td>CN92008</td>
-                        <td>PETG Filament</td>
-                        <td>5 Spools</td>
-                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
-                        <td>
-                            <i class="bi bi-x-circle-fill" id="dashboard-status-x"></i>
-                            <i class="bi bi-question-circle-fill status-active" id="dashboard-status-pending"></i>
-                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2027-2028</td>
-                        <td>CN92007</td>
-                        <td>ABS Filament</td>
-                        <td>10 Sheets</td>
-                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
-                        <td>
-                            <i class="bi bi-x-circle-fill" id="dashboard-status-x"></i>
-                            <i class="bi bi-question-circle-fill status-active" id="dashboard-status-pending"></i>
-                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2025-2026</td>
-                        <td>CN92015</td>
-                        <td>Resin</td>
-                        <td>10 Sheets</td>
-                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
-                        <td>
-                            <i class="bi bi-x-circle-fill status-active" id="dashboard-status-x"></i>
-                            <i class="bi bi-question-circle-fill" id="dashboard-status-pending"></i>
-                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2026-2027</td>
-                        <td>CN93021</td>
-                        <td>Resin</td>
-                        <td>3 Spools</td>
-                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
-                        <td>
-                            <i class="bi bi-x-circle-fill" id="dashboard-status-x"></i>
-                            <i class="bi bi-question-circle-fill status-active" id="dashboard-status-pending"></i>
-                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2027-2028</td>
-                        <td>CN92008</td>
-                        <td>PETG Filament</td>
-                        <td>3 Spools</td>
-                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
-                        <td>
-                            <i class="bi bi-x-circle-fill status-active" id="dashboard-status-x"></i>
-                            <i class="bi bi-question-circle-fill" id="dashboard-status-pending"></i>
-                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2026-2027</td>
-                        <td>CN11167</td>
-                        <td>Wood Planks</td>
-                        <td>3 Planks</td>
-                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
-                        <td>
-                            <i class="bi bi-x-circle-fill status-active" id="dashboard-status-x"></i>
-                            <i class="bi bi-question-circle-fill" id="dashboard-status-pending"></i>
-                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>2026-2027</td>
-                        <td>CN13313</td>
-                        <td>Gummy Bears</td>
-                        <td>3 Bags</td>
-                        <td><button><i class="bi bi-chat-left-text-fill"></i></button></td>
-                        <td>
-                            <i class="bi bi-x-circle-fill status-active" id="dashboard-status-x"></i>
-                            <i class="bi bi-question-circle-fill" id="dashboard-status-pending"></i>
-                            <i class="bi bi-check-circle-fill" id="dashboard-status-check"></i>
-                        </td>
-                    </tr>
+                <tbody id="dashboard-table-body">
                 </tbody>
             </table>
         </section>

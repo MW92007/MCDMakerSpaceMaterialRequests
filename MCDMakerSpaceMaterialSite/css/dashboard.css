@@ -8,6 +8,8 @@
 
     overflow: auto;
 
+    border: 1px solid #ddd;
+
 }
 
 .dashboard-table {
@@ -66,4 +68,114 @@
 
 .dashboard-table button:hover {
     filter: brightness(0.8);
+}
+
+.dashboard-section .dashboard-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.dashboard-section .dashboard-header h1 {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.dashboard-section .dashboard-filters {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+
+    flex: 1 1 30rem;
+    min-width: 0;
+    margin: 0 1rem 0 auto;
+}
+
+
+.dashboard-section .dashboard-filters > * {
+    font-size: 0.875rem;
+}
+
+.dashboard-section .dashboard-filters p {
+    margin: 0;
+    font-size: 1rem;
+
+    border-bottom: 1px solid var(--background-nav);
+}
+
+.dashboard-section .dashboard-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 0 0 auto;
+}
+
+.dashboard-section .dashboard-filter-group p {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.dashboard-section .dashboard-filters p.active {
+    color: var(--background-nav);
+}
+
+.dashboard-section .dashboard-filters #dashboard-filters-search {
+    cursor: pointer;
+}
+
+.dashboard-section .dashboard-filters #dashboard-filters-search:hover {
+    color: var(--background-nav);
+}
+
+.dashboard-section .dashboard-filters select, input {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+
+    width: 7rem;
+    padding: 0.25rem;
+
+    margin-top: 0.25rem;
+}
+
+.dashboard-section .dashboard-filters #dashboard-filters-clear {
+    cursor: pointer;
+}
+
+.dashboard-section .dashboard-filters #dashboard-filters-clear:hover {
+    color: var(--background-nav);
+}
+
+#reasoning-dialog {
+    margin: auto;
+    width: min(90%, 28rem);
+    padding: 1.5rem;
+    border: 1px solid var(--text-border);
+    border-radius: 0.5rem;
+    background-color: var(--input-background);
+}
+
+#reasoning-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.reasoning-dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+#reasoning-dialog-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.dashboard-request-reasoning {
+    cursor: pointer;
 }
