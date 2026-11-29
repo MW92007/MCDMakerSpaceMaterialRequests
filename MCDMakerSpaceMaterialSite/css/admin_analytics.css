@@ -1,0 +1,69 @@
+.analytics-chunk-one {
+    display: flex;
+    min-height: 20rem;
+}
+
+.analytics-diagnostics {
+    display: flex;
+    width: 25%;
+    height: 100%;
+}
+
+#analytics-diagnostics-content {
+    width: 100%;
+    height: 100%;
+}
+
+.most-requested {
+    display: flex;
+    width: 75%;
+    padding: 1rem;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    box-shadow: none;
+
+    border-left: 1px solid #ccc;
+}
+
+#requests-count,
+#approved-count,
+#denied-count {
+    font-size: 2rem;
+    font-weight: bold;
+    padding: 1rem;
+}
+
+#requests-id,
+#approved-id,
+#denied-id {
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 1rem;
+}
+
+.most-requested {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 75%;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+#most-requested-list {
+    margin: 0;
+    width: 100%;
+    padding-top: 1rem;
+}
+
+#most-requested-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    gap: 16px;
+
+    font-size: 2rem;
+}

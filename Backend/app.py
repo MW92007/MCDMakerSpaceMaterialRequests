@@ -11,14 +11,10 @@ from dotenv import load_dotenv
 from flask_login import LoginManager
 from data.users import get_user_by_email
 
-#alolows database connectivity
-import os
-from dotenv import load_dotenv
-from flask_session import Session
-
 #configures flask
 app = Flask(__name__)
-app.config["secret_key"] = os.getenv("flask_secret_key")
+load_dotenv()
+app.config["SECRET_KEY"] = os.getenv("flask_secret_key")
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -27,7 +23,6 @@ login_manager.init_app(app)
 @login_manager.user_loader
 def load_user(user_id):
     from database import connect_db
-    from models.users import User
 
     with connect_db() as conn:
         with conn.cursor() as cur:
@@ -49,7 +44,11 @@ def load_user(user_id):
 #fixing website connectivity
 CORS(app, resources={
     r"/requests": {"origins": ["http://127.0.0.1:5501"]},
-    r"/login": {"origins": ["http://127.0.0.1:5501"]}
+    r"/login": {"origins": ["http://127.0.0.1:5501"]},
+    r"/logout": {"origins": ["http://127.0.0.1:5501"]},
+    r"/verify-2fa": {"origins": ["http://127.0.0.1:5501"]},
+    r"/2fa/.*": {"origins": ["http://127.0.0.1:5501"]},
+    r"/my-requests": {"origins": ["http://127.0.0.1:5501"]}
 }, supports_credentials=True)
 
 app.register_blueprint(request_routes)

@@ -1,0 +1,20 @@
+.index-event h1 {
+    padding-right: 0.5rem;
+}
+
+.index-event i {
+    font-size: 1.5rem;
+    color: var(--background-nav);
+    margin-left: 0.5rem;
+}
+
+.index-course i {
+    font-size: 1.5rem;
+    color: var(--background-nav);
+}
+
+#feautered-image {
+    max-width: 100%;
+    max-height: 100%;
+    height: auto;
+}

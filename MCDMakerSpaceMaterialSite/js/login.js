@@ -109,4 +109,8 @@ document.getElementById("verify-2fa-button").addEventListener("click", async fun
         console.error("2FA verification error:", error);
         alert("Could not connect to the login server.");
     }
+<<<<<<< HEAD
 });
+=======
+});
+>>>>>>> 33c942ee570dcf08e35a8fecd428538eeab1fe62
