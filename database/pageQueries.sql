@@ -71,7 +71,7 @@ ORDER BY t.start_date, m.material_name;
 SELECT t.term_name, sum(ri.qty_approved * m.unit_cost) AS total_cost
 FROM request_item ri
 JOIN request r ON ri.request_id = r.request_id
-JOIN term ON r.term_id = t.term_id
+JOIN term t ON r.term_id = t.term_id
 JOIN material m ON ri.material_id = m.material_id
 WHERE ri.status = 'Collected'
 GROUP BY t.term_name, t.start_date
