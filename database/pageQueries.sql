@@ -41,8 +41,43 @@ order by r.submitted_at;
 select reason_id, reason_label 
 from decision_reason;
 
--- Admin dashboard: buttons
+-- Inventory: What's in stock
+SELECT m.material_name, i.qty_on_hand, m.unit_of_measure, i.updated_at
+FROM inventory i
+JOIN material m ON i.material_id = m.material_id
+ORDER BY m.material_name;
 
+-- Admin dashboard: semester report
+-- One row per semester and the material that got requested
+-- Cost is only what actually got picked up
+
+SELECT t.term_name,
+		m.material_name,
+		count(*) AS times_requested,
+		sum(ri.qty_requested) AS qty_requested,
+		sum(CASE WHEN ri.status IN ('Approved', 'Collected') THEN ri.qty_approved ELSE 0 END) AS qty_approved,
+		sum(CASE WHEN ri.status = 'Denied' THEN 1 ELSE 0 end) AS times_denied,
+		sum(CASE WHEN ri.status = 'Collected' THEN ri.qty_approved ELSE 0 end) AS qty_given_out,
+		sum(CASE WHEN ri.status = 'Collected' THEN ri.qty_approved * m.unit_cost ELSE 0 end) AS cost
+FROM request_item ri
+JOIN request r ON ri.request_id = r.request_id
+JOIN term t ON r.term_id = t.term_id
+JOIN material m ON ri.material_id = m.material_id
+GROUP BY t.term_name, t.start_date, m.material_name
+ORDER BY t.start_date, m.material_name;
+
+-- Admin dashboard: total spent each semester
+
+SELECT t.term_name, sum(ri.qty_approved * m.unit_cost) AS total_cost
+FROM request_item ri
+JOIN request r ON ri.request_id = r.request_id
+JOIN term ON r.term_id = t.term_id
+JOIN material m ON ri.material_id = m.material_id
+WHERE ri.status = 'Collected'
+GROUP BY t.term_name, t.start_date
+ORDER BY t.start_date;
+
+-- Admin dashboard: buttons
 -- Find the logged in technician's staff_id (for decided_by)
 select staff_id from staff where user_id = %s;
 
