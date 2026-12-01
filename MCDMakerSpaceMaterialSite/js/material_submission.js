@@ -11,47 +11,14 @@ const form = document.getElementById('material-request-form');
 const quantity_element = document.getElementById('quantity');
 const materialType = document.getElementById('material-type');
 const materialRules = {
-
-    PLA_Filament: {
-        unit: "spools",
-        min: 1,
-        step: 1
-    },
-    PETG_Filament: {
-        unit: "spools",
-        min: 1,
-        step: 1
-    },
-    Resin: {
-        unit: "bottles",
-        min: 1,
-        step: 1
-    },
-    Plywood_Sheet: {
-        unit: "sheets",
-        min: 1,
-        step: 1
-    },
-    Acrylic_Sheet: {
-        unit: "sheets",
-        min: 1,
-        step: 1
-    },
-    Adhesive_Vinyl: {
-        unit: "rolls",
-        min: 1,
-        step: 1
-    },
-    Fasteners: {
-        unit: "assorted boxes",
-        min: 1,
-        step: 1
-    },
-    Wood_Glue: {
-        unit: "bottles",
-        min: 1,
-        step: 1
-    }
+    "PLA filament": { unit: "spools", min: 1, step: 1 },
+    "PETG filament": { unit: "spools", min: 1, step: 1 },
+    "Resin": { unit: "bottles", min: 1, step: 1 },
+    "Plywood sheet": { unit: "sheets", min: 1, step: 1 },
+    "Acrylic sheet": { unit: "sheets", min: 1, step: 1 },
+    "Adhesive vinyl": { unit: "rolls", min: 1, step: 1 },
+    "Fasteners": { unit: "assorted boxes", min: 1, step: 1 },
+    "Wood glue": { unit: "bottles", min: 1, step: 1 }
 };
 
 materialType.addEventListener('change', function() {
@@ -87,7 +54,8 @@ form.addEventListener('submit', function(event) {
     //added to connect to backend using flask
     fetch("http://127.0.0.1:5000/requests", {
         method: "POST",
-        
+        credentials: "include",
+
         headers: {
             "Content-Type": "application/json"
         },
@@ -110,6 +78,7 @@ form.addEventListener('submit', function(event) {
     //stores the response under data for testing
     .then(data => {
         console.log("Request successfully saved:", data);
+        alert("Your material request was submitted successfully!");
     })
 
     //logs any errors that occur if website and flask can't connect

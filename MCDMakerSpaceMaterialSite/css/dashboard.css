@@ -39,7 +39,17 @@
     width: 10rem;
 }
 
-.dashboard-table button,
+.dashboard-table .dashboard-request-reasoning,
+.dashboard-table .approve-request,
+.dashboard-table .deny-request {
+    width: auto;
+    height: auto;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    margin: 0.25rem;
+    white-space: nowrap;
+}
 .dashboard-table #dashboard-status-x,
 .dashboard-table #dashboard-status-check,
 .dashboard-table #dashboard-status-pending {

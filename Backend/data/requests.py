@@ -76,15 +76,17 @@ def add_request(request_data):
             "overall_status": status
         }
 
-#retrieve requests from database
+
+#retrieve all requests from database
 def get_requests():
     with connect_db() as conn:
         with conn.cursor() as cursor:
             cursor.execute("""
                 select
                     r.request_id,
+                    ri.request_item_id,
                     r.student_id,
-                    r.term_id,
+                    t.term_name,
                     r.purpose,
                     r.course_code,
                     r.date_needed,
@@ -96,6 +98,8 @@ def get_requests():
                 from request as r
                 join request_item as ri
                     on r.request_id = ri.request_id
+                join term as t
+                    on r.term_id = t.term_id
                 join material as m
                     on ri.material_id = m.material_id
                 order by r.submitted_at desc;
@@ -108,7 +112,7 @@ def get_requests():
             return [
                 {
                     **dict(zip(columns, row)),
-                    "submitted_at": row[6].isoformat()
+                    "submitted_at": row[7].isoformat()
                 }
                 for row in rows
             ]
@@ -121,7 +125,7 @@ def get_requests_by_student(student_id):
                 select
                     r.request_id,
                     r.student_id,
-                    r.term_id,
+                    t.term_name,
                     r.purpose,
                     r.course_code,
                     r.date_needed,
@@ -133,6 +137,8 @@ def get_requests_by_student(student_id):
                 from request as r
                 join request_item as ri
                     on r.request_id = ri.request_id
+                join term as t
+                    on r.term_id = t.term_id
                 join material as m
                     on ri.material_id = m.material_id
                 where r.student_id = %s
@@ -163,3 +169,198 @@ def get_student_id_by_user_id(user_id):
             row = cursor.fetchone()
 
             return row[0] if row else None
+
+        
+#approve a pending request
+def approve_request(request_item_id, user_id):
+    with connect_db() as conn:
+        with conn.cursor() as cursor:
+
+            #find the technician's staff ID
+            cursor.execute("""
+                select staff_id
+                from staff
+                where user_id = %s;
+            """, (user_id,))
+
+            staff = cursor.fetchone()
+
+            if staff is None:
+                raise ValueError("Technician record not found")
+
+            staff_id = staff[0]
+
+            #find and lock the request item
+            cursor.execute("""
+                select status, qty_requested
+                from request_item
+                where request_item_id = %s
+                for update;
+            """, (request_item_id,))
+
+            item = cursor.fetchone()
+
+            if item is None:
+                raise ValueError("Request not found")
+
+            if item[0] != "Pending":
+                raise ValueError("This request has already been decided")
+
+            #approve the full requested quantity
+            cursor.execute("""
+                update request_item
+                set status = 'Approved',
+                    qty_approved = %s,
+                    decided_by = %s,
+                    decided_at = current_timestamp
+                where request_item_id = %s;
+            """, (item[1], staff_id, request_item_id))
+
+            return {"message": "Request approved successfully."}
+
+#deny a pending request
+def deny_request(request_item_id, user_id, reason_id, decision_note=None):
+    with connect_db() as conn:
+        with conn.cursor() as cursor:
+
+            #find the technician's staff ID
+            cursor.execute("""
+                select staff_id
+                from staff
+                where user_id = %s;
+            """, (user_id,))
+
+            staff = cursor.fetchone()
+
+            if staff is None:
+                raise ValueError("Technician record not found")
+
+            staff_id = staff[0]
+
+            #check that the denial reason exists
+            cursor.execute("""
+                select reason_id
+                from decision_reason
+                where reason_id = %s;
+            """, (reason_id,))
+
+            reason = cursor.fetchone()
+
+            if reason is None:
+                raise ValueError("Invalid denial reason")
+
+            #find and lock the request item
+            cursor.execute("""
+                select status
+                from request_item
+                where request_item_id = %s
+                for update;
+            """, (request_item_id,))
+
+            item = cursor.fetchone()
+
+            if item is None:
+                raise ValueError("Request not found")
+
+            if item[0] != "Pending":
+                raise ValueError("This request has already been decided")
+
+            #deny the request
+            cursor.execute("""
+                update request_item
+                set status = 'Denied',
+                    reason_id = %s,
+                    decision_note = %s,
+                    decided_by = %s,
+                    decided_at = current_timestamp
+                where request_item_id = %s;
+            """, (reason_id, decision_note, staff_id, request_item_id))
+
+            return {"message": "Request denied successfully."}
+
+#retrieve available denial reasons
+def get_decision_reasons():
+    with connect_db() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute("""
+                select reason_id, reason_label
+                from decision_reason
+                order by reason_id;
+            """)
+
+            rows = cursor.fetchall()
+
+            return [
+                {
+                    "reason_id": row[0],
+                    "reason_label": row[1]
+                }
+                for row in rows
+            ]
+#retrieve most requested materials by total quantity
+def get_most_requested_materials():
+    with connect_db() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute("""
+                select
+                    m.material_name,
+                    sum(ri.qty_requested) as total_requested
+                from request_item as ri
+                join material as m
+                    on ri.material_id = m.material_id
+                group by m.material_id, m.material_name
+                order by total_requested desc
+                limit 5;
+            """)
+
+            rows = cursor.fetchall()
+
+            return [
+                {
+                    "material_name": row[0],
+                    "total_requested": row[1]
+                }
+                for row in rows
+            ]
+#retrieve request statistics for analytics
+def get_request_statistics():
+    with connect_db() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute("""
+                select
+                    (select count(*) from request) as total_requests,
+                    (select count(*) from request_item where status = 'Approved') as approved_count,
+                    (select count(*) from request_item where status = 'Denied') as denied_count;
+            """)
+
+            row = cursor.fetchone()
+
+            return {
+                "total_requests": row[0],
+                "approved_count": row[1],
+                "denied_count": row[2]
+            }
+
+#retrieve current inventory quantities for analytics
+def get_inventory_analytics():
+    with connect_db() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute("""
+                select
+                    m.material_name,
+                    i.qty_on_hand
+                from inventory as i
+                join material as m
+                    on i.material_id = m.material_id
+                order by m.material_name;
+            """)
+
+            rows = cursor.fetchall()
+
+            return [
+                {
+                    "material_name": row[0],
+                    "qty_on_hand": row[1]
+                }
+                for row in rows
+            ]

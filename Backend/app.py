@@ -43,7 +43,11 @@ def load_user(user_id):
 
 #fixing website connectivity
 CORS(app, resources={
-    r"/requests": {"origins": ["http://127.0.0.1:5501"]},
+    r"/requests.*": {"origins": ["http://127.0.0.1:5501"]},
+    r"/decision-reasons": {"origins": ["http://127.0.0.1:5501"]},
+    r"/analytics/most-requested": {"origins": ["http://127.0.0.1:5501"]},
+    r"/analytics/request-statistics": {"origins": ["http://127.0.0.1:5501"]},
+    r"/analytics/inventory": {"origins": ["http://127.0.0.1:5501"]},
     r"/login": {"origins": ["http://127.0.0.1:5501"]},
     r"/logout": {"origins": ["http://127.0.0.1:5501"]},
     r"/verify-2fa": {"origins": ["http://127.0.0.1:5501"]},

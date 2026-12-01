@@ -80,6 +80,7 @@
                         <th id="dashboard-amount">Amount</th>
                         <th id="dashboard-reasoning">Reasoning</th>
                         <th id="dashboard-status">Status</th>
+                        <th id="dashboard-actions">Actions</th>
                     </tr>
                 </thead>
                 <tbody id="dashboard-table-body">
@@ -361,6 +362,23 @@
             </button>
         </div>
         <p id="reasoning-dialog-text"></p>
+    </dialog>
+
+        <dialog id="deny-dialog">
+        <h2>Deny Material Request</h2>
+
+        <label for="deny-reason">Reason for denial:</label>
+        <select id="deny-reason" required>
+            <option value="">Select a reason...</option>
+        </select>
+
+        <label for="deny-note">Additional note (optional):</label>
+        <textarea id="deny-note" placeholder="Add an explanation..."></textarea>
+
+        <div>
+            <button type="button" id="deny-cancel">Cancel</button>
+            <button type="button" id="deny-submit">Deny Request</button>
+        </div>
     </dialog>
 
     <footer>
