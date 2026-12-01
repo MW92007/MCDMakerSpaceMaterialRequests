@@ -10,17 +10,15 @@ const materialImageRight = document.getElementById("material-image-right");
 
 const materialRequestMaterialType = document.getElementById('material-type');
 const materialImages = {
-
-    PLA_Filament: { images: ["images/material_type_images/pla-filament.png"] },
-    PETG_Filament: { images: ["images/material_type_images/petg-filament.png"] },
-    Resin: { images: ["images/material_type_images/resin.png"] },
-    Plywood_Sheet: { images: ["images/material_type_images/plywood-sheet.png"] },
-    Acrylic_Sheet: { images: ["images/material_type_images/acrylic-sheet.png"] },
-    Adhesive_Vinyl: { images: ["images/material_type_images/adhesive-vinyl.png"] },
-    Fasteners: { images: ["images/material_type_images/fasteners.png"] },
-    Wood_Glue: { images: ["images/material_type_images/wood-glue.png"] }
-
-}
+    "PLA filament": { images: ["images/material_type_images/pla-filament.png"] },
+    "PETG filament": { images: ["images/material_type_images/petg-filament.png"] },
+    "Resin": { images: ["images/material_type_images/resin.png"] },
+    "Plywood sheet": { images: ["images/material_type_images/plywood-sheet.png"] },
+    "Acrylic sheet": { images: ["images/material_type_images/acrylic-sheet.png"] },
+    "Adhesive vinyl": { images: ["images/material_type_images/adhesive-vinyl.png"] },
+    "Fasteners": { images: ["images/material_type_images/fasteners.png"] },
+    "Wood glue": { images: ["images/material_type_images/wood-glue.png"] }
+};
 
 const missingIcon = "bi-patch-exclamation-fill";
 const fulfilledIcon = "bi-patch-check-fill";
@@ -65,15 +63,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function showMaterial(materialType) {
         const material = materialImages[materialType];
-
-        if (!material) {
-            return;
-        }
+        if (!material) return;
 
         materialTypeSelect.value = materialType;
         materialImage.src = material.images[0];
-        const displayName = materialType.replace(/_/g, " ");
-        materialImageIndexNumber.textContent = `${displayName} [${materialTypes.indexOf(materialType) + 1}/${materialTypes.length}]`;
+
+        const displayName = materialTypeSelect.selectedOptions[0].textContent;
+        materialImageIndexNumber.textContent =
+            `${displayName} [${materialTypes.indexOf(materialType) + 1}/${materialTypes.length}]`;
     }
 
     function changeMaterial(direction) {
